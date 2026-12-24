@@ -31,6 +31,58 @@ Hampshire / Dorset / Wiltshire: Clare, Hannah, Ruth, Kate. West of Ireland: Niam
 
 Frame ids are in each bible. JPEGs are not in `docs/images/` yet, so the Pages site still renders the original two cards until those assets are dropped in.
 
+## Add baseline images
+
+Choose the reference image(s) for each character or baseline type and note the
+character slug, which image is the baseline, and its source (for example, a
+Grok Imagine post URL or frame ID). Record those details in the corresponding
+`characters/<slug>/character-bible.md`; see [the roster](characters/README.md)
+for existing slugs. A post link or frame ID identifies the source but does not
+itself upload an image or display it in the gallery.
+
+To supply images for someone else to add, attach them to a GitHub issue or
+comment, or share accessible image links there, labeled with the slug and
+baseline type. Only share images you have permission to publish; anything
+committed under `docs/` or made public through a sharing link can be viewed by
+others.
+
+To add the images to the site yourself:
+
+1. Download the image from its source and save an optimized JPEG or WebP copy.
+   On GitHub, open `docs/images/`, choose **Add file → Upload files**, upload
+   the copy, and commit it on a branch (or add it locally with Git). For the
+   Green-Eyed Woman, original reference photos can also be kept separately in
+   `characters/green-eyed-woman/refs/`; that folder is not published by Pages.
+2. Edit `docs/index.html`: add a figure inside the relevant character section's
+   `gallery-grid`, or replace its pending-media card with a figure. If the
+   section has no `gallery-grid`, add one around the figure. Use a path
+   relative to `docs/index.html`, for example:
+
+   ```html
+   <figure>
+     <img src="images/character-baseline.jpg" width="800" height="533"
+          alt="Character name, baseline portrait" loading="lazy">
+     <figcaption>Character name — baseline portrait</figcaption>
+   </figure>
+   ```
+
+   Replace the filename, dimensions, alt text and caption with the actual
+   values. When replacing an existing image, remove or update any old
+   `srcset` and `sizes` attributes so the browser does not select an old URL.
+   Adding a file alone does not create a gallery card; the autumn cast cards
+   currently link to bibles and also need HTML changes to show portraits.
+3. Alternatively, use a publicly accessible **direct image URL** in `src`
+   instead of uploading a web copy. A Grok post page or a Google Drive share
+   page is not a direct image URL. For Drive, share the file with anyone with
+   the link and use the file ID from its share URL in
+   `https://drive.google.com/thumbnail?id=FILE_ID&sz=w800`. In an HTML
+   attribute, write the ampersand as `&amp;`. Remote hosts can change or
+   block access.
+4. Preview the page using [Local preview](#local-preview) and check that each
+   image loads, including in a private browser window for remote links. Merge
+   the `docs/` changes into `main` to trigger the Pages deployment described
+   below; refresh the live gallery after the workflow succeeds.
+
 ## How to use with Grok
 1. Resolve input to the JSON Grok needs:
    `python3 scripts/resolve_grok_input.py "<uuid | @tag | grok.com/imagine URL | slug | name | skill>"`
